@@ -2,11 +2,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
-
-# Load the trained model and scaler (same filenames as saved in the notebook)
 kmeans = joblib.load("kmeans_model.pkl")
 scaler = joblib.load("scaler.pkl")
-
 st.title("Customer Segmentation App")
 st.write("Enter customer details to predict the segment.")
 
@@ -23,8 +20,6 @@ num_web_visits = st.number_input("Number of Web Visits per Month",
                                  min_value=0, max_value=50, value=3)
 recency = st.number_input("Recency", help="Days since last purchase",
                           min_value=0, max_value=365, value=30)
-
-# Collect inputs (column names must match the features used for training)
 input_data = pd.DataFrame({
     "Age": [age],
     "Income": [income],
@@ -34,10 +29,7 @@ input_data = pd.DataFrame({
     "NumWebVisitsMonth": [num_web_visits],
     "Recency": [recency],
 })
-
-# Scale with the scaler fitted on the original data
 input_scaled = scaler.transform(input_data)
-
 if st.button("Predict Segment"):
     cluster = kmeans.predict(input_scaled)[0]
     st.success(f"Predicted Segment: Cluster {cluster}")
